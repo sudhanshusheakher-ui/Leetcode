@@ -28,6 +28,8 @@ public:
        temp1=temp1->next;
        cnt++;
       }
+      free(temp1);
+      free(temp);
       return head;
     }
 };
