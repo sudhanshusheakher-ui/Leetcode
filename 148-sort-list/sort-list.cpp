@@ -25,6 +25,8 @@ public:
         tem=tem->next;
         i++;
      } 
+     free(temp);
+     free(tem);
      return head; 
     }
 };
