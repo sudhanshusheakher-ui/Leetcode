@@ -18,22 +18,29 @@ class Solution {
 public:
     Node* copyRandomList(Node* head) {
       Node* temp=head;
-      map<Node*,Node*> mpp;
       while(temp!=NULL){
-        Node* new_node=new Node(temp->val);
-        mpp[temp]=new_node;
-        temp=temp->next;
+      Node*  copy_node=new Node(temp->val);
+        copy_node->next=temp->next;
+        temp->next=copy_node;
+        temp=temp->next->next;
       }
       temp=head;
-      Node* copy_node=new Node(0);
-      Node* curr=copy_node;
       while(temp!=NULL){
-         Node* copy_node=mpp[temp];
-         copy_node->next=mpp[temp->next];
-         copy_node->random=mpp[temp->random];
-         temp=temp->next;
-
+       Node* copy_node=temp->next;
+       if(temp->random!=NULL){
+        copy_node->random=temp->random->next;
+       }
+       temp=temp->next->next; 
       }
-     return mpp[head];
+      Node* dnode=new Node(-1);
+      Node* res=dnode;
+      temp=head;
+      while(temp!=NULL){
+        res->next=temp->next;
+        temp->next=temp->next->next;
+        res=res->next;
+        temp=temp->next;
+      }
+      return dnode->next;
     }
 };
